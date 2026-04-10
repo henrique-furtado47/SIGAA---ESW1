@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="SIGAA — Sistema Integrado de Gestão de Atividades Acadêmicas do IFC" />
+    <title>SIGAA — IFC | Portal do Discente</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header class="header" role="banner">
+      <div class="header__container">
+        <a href="#" class="header__logo" aria-label="Página inicial SIGAA">
+          <div class="header__logo-text">
+            <strong class="header__title">SIGAA</strong>
+            <span class="header__subtitle">IFC — Campus Araquari</span>
+          </div>
+        </a>
+
+        <div class="header__center">
+          <mark class="semester-badge">
+            <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+            Semestre 2026.1
+          </mark>
+        </div>
+
+        <div class="header__actions">
+          <button
+            class="header__btn"
+            type="button"
+            title="Caixa Postal"
+            aria-label="Caixa Postal — 3 novas mensagens">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            <span class="header__badge" aria-hidden="true">3</span>
+          </button>
+          <button
+            class="header__btn"
+            type="button"
+            title="Notificações"
+            aria-label="Notificações — 2 novas">
+            <i class="fas fa-bell" aria-hidden="true"></i>
+            <span class="header__badge" aria-hidden="true">2</span>
+          </button>
+
+          <div class="user-menu" id="userMenu">
+            <button
+              class="user-menu__trigger"
+              type="button"
+              id="userMenuBtn"
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-label="Menu do usuário">
+              <span class="user-menu__avatar">HF</span>
+            </button>
+            <div
+              class="user-menu__dropdown"
+              id="userDropdown"
+              role="menu"
+              aria-labelledby="userMenuBtn">
+              <div class="user-menu__info">
+                <span class="user-menu__avatar user-menu__avatar--sm">HF</span>
+                <div>
+                  <strong>Henrique Furtado</strong>
+                  <small>Mat. 2024004143</small>
+                </div>
+              </div>
+              <hr class="user-menu__divider" />
+              <a href="#" class="user-menu__item" role="menuitem"
+                ><i class="fas fa-user" aria-hidden="true"></i> Meus Dados</a
+              >
+              <a href="#" class="user-menu__item" role="menuitem"
+                ><i class="fas fa-camera" aria-hidden="true"></i> Atualizar
+                Foto</a
+              >
+              <a href="#" class="user-menu__item" role="menuitem"
+                ><i class="fas fa-key" aria-hidden="true"></i> Alterar Senha</a
+              >
+              <a href="#" class="user-menu__item" role="menuitem"
+                ><i class="fas fa-headset" aria-hidden="true"></i> Abrir
+                Chamado</a
+              >
+              <hr class="user-menu__divider" />
+              <a
+                href="#"
+                class="user-menu__item user-menu__item--danger"
+                role="menuitem"
+                ><i class="fas fa-sign-out-alt" aria-hidden="true"></i> Sair</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <button
+          class="header__mobile-toggle"
+          type="button"
+          id="mobileMenuBtn"
+          aria-label="Abrir menu de navegação"
+          aria-expanded="false">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="nav" id="mainNav" aria-label="Navegação principal">
+      <ul class="nav__list">
+        <li>
+          <a href="#" class="nav__link nav__link--active" aria-current="page"
+            ><i class="fas fa-home" aria-hidden="true"></i
+            ><span>Início</span></a
+          >
+        </li>
+        <li>
+          <a href="#" class="nav__link"
+            ><i class="fas fa-book" aria-hidden="true"></i
+            ><span>Ensino</span></a
+          >
+        </li>
+        <li>
+          <a href="#" class="nav__link"
+            ><i class="fas fa-flask" aria-hidden="true"></i
+            ><span>Pesquisa</span></a
+          >
+        </li>
+        <li>
+          <a href="#" class="nav__link"
+            ><i class="fas fa-hands-helping" aria-hidden="true"></i
+            ><span>Extensão</span></a
+          >
+        </li>
+        <li>
+          <a href="#" class="nav__link"
+            ><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i
+            ><span>Monitoria</span></a
+          >
+        </li>
+        <li>
+          <a href="#" class="nav__link"
+            ><i class="fas fa-handshake" aria-hidden="true"></i
+            ><span>Ações Associadas</span></a
+          >
+        </li>
+        <li>
+          <a href="#" class="nav__link"
+            ><i class="fas fa-award" aria-hidden="true"></i
+            ><span>Bolsas</span></a
+          >
+        </li>
+        <li>
+          <a href="#" class="nav__link"
+            ><i class="fas fa-briefcase" aria-hidden="true"></i
+            ><span>Estágio</span></a
+          >
+        </li>
+        <li>
+          <a href="#" class="nav__link"
+            ><i class="fas fa-globe" aria-hidden="true"></i
+            ><span>Relações Int.</span></a
+          >
+        </li>
+        <li>
+          <a href="#" class="nav__link"
+            ><i class="fas fa-ellipsis-h" aria-hidden="true"></i
+            ><span>Outros</span></a
+          >
+        </li>
+      </ul>
+    </nav>
+
+    <!-- ===== MAIN ===== -->
+    <main class="main" id="conteudo">
+      <div class="main__container">
+        <!-- Conteúdo Principal -->
+        <div class="main__content">
+          <!-- Boas-vindas -->
+          <section class="welcome" aria-label="Resumo do semestre">
+            <div class="welcome__text">
+              <h1 class="welcome__title">Olá, Henrique! 👋</h1>
+              <p class="welcome__desc">
+                Bem-vindo ao SIGAA. Confira suas turmas, atividades e
+                atualizações do semestre.
+              </p>
+            </div>
+            <dl class="welcome__stats">
+              <div class="welcome__stat">
+                <dd class="welcome__stat-value">5</dd>
+                <dt class="welcome__stat-label">Disciplinas</dt>
+              </div>
+              <div class="welcome__stat">
+                <dd class="welcome__stat-value">3</dd>
+                <dt class="welcome__stat-label">Atividades</dt>
+              </div>
+              <div class="welcome__stat">
+                <dd class="welcome__stat-value">47%</dd>
+                <dt class="welcome__stat-label">Integralizado</dt>
+              </div>
+            </dl>
+          </section>
+
+          <!-- Atividades -->
+          <section class="card" aria-labelledby="heading-activities">
+            <header class="card__header">
+              <h2 class="card__title" id="heading-activities">
+                <i class="fas fa-clock" aria-hidden="true"></i> Próximas
+                Atividades
+              </h2>
+              <span class="card__badge card__badge--urgent">3 pendentes</span>
+            </header>
+
+            <div class="card__body">
+              <ol class="activity-list">
+                <li class="activity activity--done">
+                  <div
+                    class="activity__icon activity__icon--done"
+                    aria-hidden="true">
+                    <i class="fas fa-check"></i>
+                  </div>
+                  <div class="activity__body">
+                    <div class="activity__row">
+                      <h3 class="activity__title">
+                        Projeto de gestão de repositórios e colaboração
+                      </h3>
+                      <span class="tag tag--green">Entregue</span>
+                    </div>
+                    <p class="activity__subject">Fundamentos de DevOps</p>
+                    <footer class="activity__meta">
+                      <time datetime="2026-04-10T23:59"
+                        ><i class="fas fa-calendar" aria-hidden="true"></i>
+                        10/04/2026 23:59</time
+                      >
+                      <span
+                        class="activity__countdown activity__countdown--done">
+                        <i class="fas fa-check-circle" aria-hidden="true"></i> 1
+                        dia restante
+                      </span>
+                    </footer>
+                  </div>
+                </li>
+
+                <li class="activity activity--warning">
+                  <div
+                    class="activity__icon activity__icon--warning"
+                    aria-hidden="true">
+                    <i class="fas fa-exclamation"></i>
+                  </div>
+                  <div class="activity__body">
+                    <div class="activity__row">
+                      <h3 class="activity__title">
+                        Atividade 2 — Relato dos temas apresentados
+                      </h3>
+                      <span class="tag tag--yellow">Pendente</span>
+                    </div>
+                    <p class="activity__subject">Extensão Universitária I</p>
+                    <footer class="activity__meta">
+                      <time datetime="2026-04-15T23:59"
+                        ><i class="fas fa-calendar" aria-hidden="true"></i>
+                        15/04/2026 23:59</time
+                      >
+                      <span
+                        class="activity__countdown activity__countdown--warning">
+                        <i
+                          class="fas fa-exclamation-triangle"
+                          aria-hidden="true"></i>
+                        6 dias restantes
+                      </span>
+                    </footer>
+                  </div>
+                </li>
+
+                <li class="activity activity--info">
+                  <div
+                    class="activity__icon activity__icon--info"
+                    aria-hidden="true">
+                    <i class="fas fa-info"></i>
+                  </div>
+                  <div class="activity__body">
+                    <div class="activity__row">
+                      <h3 class="activity__title">1ª Avaliação</h3>
+                      <span class="tag tag--blue">Avaliação</span>
+                    </div>
+                    <p class="activity__subject">Estrutura de Dados</p>
+                    <footer class="activity__meta">
+                      <time datetime="2026-04-24"
+                        ><i class="fas fa-calendar" aria-hidden="true"></i>
+                        24/04/2026</time
+                      >
+                      <span
+                        class="activity__countdown activity__countdown--info">
+                        <i class="fas fa-clock" aria-hidden="true"></i> 15 dias
+                        restantes
+                      </span>
+                    </footer>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </section>
+
+          <!-- Turmas -->
+          <section class="card" aria-labelledby="heading-subjects">
+            <header class="card__header">
+              <h2 class="card__title" id="heading-subjects">
+                <i class="fas fa-book-open" aria-hidden="true"></i> Turmas do
+                Semestre
+              </h2>
+              <a href="#" class="card__link"
+                >Ver anteriores
+                <i class="fas fa-arrow-right" aria-hidden="true"></i
+              ></a>
+            </header>
+            <div class="card__body">
+              <ul class="subjects">
+                <li class="subject" style="--accent: #2d8b41">
+                  <div class="subject__top">
+                    <div class="subject__icon">
+                      <i class="fas fa-laptop-code" aria-hidden="true"></i>
+                    </div>
+                    <span class="subject__schedule"
+                      ><i class="fas fa-clock" aria-hidden="true"></i> 3M23
+                      5M45</span
+                    >
+                  </div>
+                  <h3 class="subject__name">Engenharia de Software I</h3>
+                  <footer class="subject__details">
+                    <span
+                      ><i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                      B5</span
+                    >
+                    <span
+                      ><i class="fas fa-calendar" aria-hidden="true"></i> 23/02
+                      — 03/07</span
+                    >
+                  </footer>
+                </li>
+
+                <li class="subject" style="--accent: #d5232a">
+                  <div class="subject__top">
+                    <div class="subject__icon">
+                      <i class="fas fa-chart-bar" aria-hidden="true"></i>
+                    </div>
+                    <span class="subject__schedule"
+                      ><i class="fas fa-clock" aria-hidden="true"></i> 3M45
+                      5M23</span
+                    >
+                  </div>
+                  <h3 class="subject__name">Estatística e Probabilidade</h3>
+                  <footer class="subject__details">
+                    <span
+                      ><i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                      D204 e D306</span
+                    >
+                    <span
+                      ><i class="fas fa-calendar" aria-hidden="true"></i> 23/02
+                      — 03/07</span
+                    >
+                  </footer>
+                </li>
+
+                <li class="subject" style="--accent: #1a6b30">
+                  <div class="subject__top">
+                    <div class="subject__icon">
+                      <i class="fas fa-project-diagram" aria-hidden="true"></i>
+                    </div>
+                    <span class="subject__schedule"
+                      ><i class="fas fa-clock" aria-hidden="true"></i>
+                      6M2345</span
+                    >
+                  </div>
+                  <h3 class="subject__name">Estrutura de Dados</h3>
+                  <footer class="subject__details">
+                    <span
+                      ><i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                      B5</span
+                    >
+                    <span
+                      ><i class="fas fa-calendar" aria-hidden="true"></i> 23/02
+                      — 03/07</span
+                    >
+                  </footer>
+                </li>
+
+                <li class="subject" style="--accent: #3aa655">
+                  <div class="subject__top">
+                    <div class="subject__icon">
+                      <i class="fas fa-hands-helping" aria-hidden="true"></i>
+                    </div>
+                    <span class="subject__schedule"
+                      ><i class="fas fa-clock" aria-hidden="true"></i>
+                      4M345</span
+                    >
+                  </div>
+                  <h3 class="subject__name">Extensão Universitária I</h3>
+                  <footer class="subject__details">
+                    <span
+                      ><i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                      B5</span
+                    >
+                    <span
+                      ><i class="fas fa-calendar" aria-hidden="true"></i> 23/02
+                      — 03/07</span
+                    >
+                  </footer>
+                </li>
+
+                <li class="subject" style="--accent: #b5121b">
+                  <div class="subject__top">
+                    <div class="subject__icon">
+                      <i class="fas fa-server" aria-hidden="true"></i>
+                    </div>
+                    <span class="subject__schedule"
+                      ><i class="fas fa-clock" aria-hidden="true"></i>
+                      2M2345</span
+                    >
+                  </div>
+                  <h3 class="subject__name">Fundamentos de DevOps</h3>
+                  <footer class="subject__details">
+                    <span
+                      ><i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                      B2</span
+                    >
+                    <span
+                      ><i class="fas fa-calendar" aria-hidden="true"></i> 23/02
+                      — 03/07</span
+                    >
+                  </footer>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Atualizações -->
+          <section class="card" aria-labelledby="heading-updates">
+            <header class="card__header">
+              <h2 class="card__title" id="heading-updates">
+                <i class="fas fa-sync-alt" aria-hidden="true"></i> Últimas
+                Atualizações
+              </h2>
+            </header>
+            <div class="card__body">
+              <article class="update">
+                <span class="update__dot" aria-hidden="true"></span>
+                <div class="update__body">
+                  <p><strong>Fundamentos de DevOps (2026.1)</strong></p>
+                  <time datetime="2026-04-06"
+                    >Tarefa alterada — 06/04/2026</time
+                  >
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Fórum -->
+          <section class="card" aria-labelledby="heading-forum">
+            <header class="card__header">
+              <h2 class="card__title" id="heading-forum">
+                <i class="fas fa-comments" aria-hidden="true"></i> Fórum de
+                Cursos
+              </h2>
+            </header>
+            <div class="card__body">
+              <aside class="forum-notice" role="note">
+                <i class="fas fa-info-circle" aria-hidden="true"></i>
+                <p>
+                  Caro Aluno, este fórum é destinado para discussões
+                  relacionadas ao seu curso. Todos os alunos e a coordenação têm
+                  acesso.
+                </p>
+              </aside>
+              <div class="forum-notice__actions">
+                <a href="#" class="btn btn--primary"
+                  ><i class="fas fa-plus" aria-hidden="true"></i> Novo tópico</a
+                >
+                <a href="#" class="btn btn--outline"
+                  ><i class="fas fa-list" aria-hidden="true"></i> Ver tópicos</a
+                >
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar" aria-label="Informações do aluno">
+          <!-- Perfil -->
+          <section class="card profile" aria-labelledby="heading-profile">
+            <header class="profile__header">
+              <figure class="profile__avatar" aria-hidden="true">
+                <span>HF</span>
+              </figure>
+              <h2 class="profile__name" id="heading-profile">
+                Henrique Furtado
+              </h2>
+              <span class="profile__status profile__status--active">
+                <i class="fas fa-circle" aria-hidden="true"></i> Ativo
+              </span>
+            </header>
+            <dl class="profile__info">
+              <div class="profile__row">
+                <dt>
+                  <i class="fas fa-id-card" aria-hidden="true"></i> Matrícula
+                </dt>
+                <dd>2024004143</dd>
+              </div>
+              <div class="profile__row">
+                <dt>
+                  <i class="fas fa-graduation-cap" aria-hidden="true"></i> Curso
+                </dt>
+                <dd>Sistemas de Informação</dd>
+              </div>
+              <div class="profile__row">
+                <dt>
+                  <i class="fas fa-university" aria-hidden="true"></i> Campus
+                </dt>
+                <dd>Araquari</dd>
+              </div>
+              <div class="profile__row">
+                <dt>
+                  <i class="fas fa-layer-group" aria-hidden="true"></i> Nível
+                </dt>
+                <dd>Graduação — Bacharelado</dd>
+              </div>
+              <div class="profile__row">
+                <dt>
+                  <i class="fas fa-envelope" aria-hidden="true"></i> E-mail
+                </dt>
+                <dd>henrique.furtadoifc...</dd>
+              </div>
+              <div class="profile__row">
+                <dt>
+                  <i class="fas fa-door-open" aria-hidden="true"></i> Entrada
+                </dt>
+                <dd>2024.1</dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- Progresso -->
+          <section class="card" aria-labelledby="heading-progress">
+            <header class="card__header">
+              <h2 class="card__title" id="heading-progress">
+                <i class="fas fa-chart-pie" aria-hidden="true"></i> Progresso
+                Acadêmico
+              </h2>
+            </header>
+            <div class="card__body">
+              <figure
+                class="progress-ring"
+                aria-label="47 por cento integralizado"
+                role="img">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="progress-ring__bg" cx="60" cy="60" r="52" />
+                  <circle
+                    class="progress-ring__fill"
+                    cx="60"
+                    cy="60"
+                    r="52"
+                    stroke-dasharray="326.73"
+                    stroke-dashoffset="326.73" />
+                </svg>
+                <figcaption class="progress-ring__caption">
+                  <strong class="progress-ring__value">47%</strong>
+                  <span class="progress-ring__label">Integralizado</span>
+                </figcaption>
+              </figure>
+
+              <dl class="ch-grid">
+                <div class="ch-grid__item">
+                  <dt>CH Obrigatória Pendente</dt>
+                  <dd>1350h</dd>
+                </div>
+                <div class="ch-grid__item">
+                  <dt>CH Optativa Pendente</dt>
+                  <dd>300h</dd>
+                </div>
+                <div class="ch-grid__item">
+                  <dt>CH Total Currículo</dt>
+                  <dd>3120h</dd>
+                </div>
+                <div class="ch-grid__item">
+                  <dt>CH Complementar Pendente</dt>
+                  <dd>0h</dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+
+          <!-- Índices -->
+          <section class="card" aria-labelledby="heading-indices">
+            <header class="card__header">
+              <h2 class="card__title" id="heading-indices">
+                <i class="fas fa-trophy" aria-hidden="true"></i> Índices
+                Acadêmicos
+              </h2>
+            </header>
+            <div class="card__body">
+              <dl class="indices">
+                <div class="indices__item">
+                  <dt>MC</dt>
+                  <dd class="indices__val--good">8.96</dd>
+                </div>
+                <div class="indices__item">
+                  <dt>IRA</dt>
+                  <dd class="indices__val--good">8.96</dd>
+                </div>
+                <div class="indices__item">
+                  <dt>MCN</dt>
+                  <dd class="indices__val--good">647.063</dd>
+                </div>
+                <div class="indices__item">
+                  <dt>IECH</dt>
+                  <dd>1.0</dd>
+                </div>
+                <div class="indices__item">
+                  <dt>IEA</dt>
+                  <dd class="indices__val--good">1.0997</dd>
+                </div>
+                <div class="indices__item">
+                  <dt>IEA</dt>
+                  <dd class="indices__val--good">11.1077</dd>
+                </div>
+                <div class="indices__item">
+                  <dt>IEAN</dt>
+                  <dd class="indices__val--good">802.164</dd>
+                </div>
+                <div class="indices__item">
+                  <dt>IEPL</dt>
+                  <dd>1.1</dd>
+                </div>
+                <div class="indices__item indices__item--full">
+                  <dt>IECHP</dt>
+                  <dd>1.0</dd>
+                </div>
+              </dl>
+              <a href="#" class="btn btn--outline btn--block"
+                ><i class="fas fa-chart-line" aria-hidden="true"></i> Detalhar
+                Índices</a
+              >
+            </div>
+          </section>
+
+          <!-- Links -->
+          <section class="card" aria-labelledby="heading-links">
+            <header class="card__header">
+              <h2 class="card__title" id="heading-links">
+                <i class="fas fa-link" aria-hidden="true"></i> Links Rápidos
+              </h2>
+            </header>
+            <nav class="card__body" aria-label="Links rápidos">
+              <ul class="quick-links">
+                <li>
+                  <a href="#" class="quick-links__item"
+                    ><i class="fas fa-comments" aria-hidden="true"></i
+                    ><span>Fórum de Curso</span></a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="quick-links__item"
+                    ><i class="fas fa-external-link-alt" aria-hidden="true"></i
+                    ><span>Acesso Externo</span></a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="quick-links__item"
+                    ><i class="fas fa-book-reader" aria-hidden="true"></i
+                    ><span>Periódicos CAPES</span></a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="quick-links__item"
+                    ><i class="fas fa-users" aria-hidden="true"></i
+                    ><span>Comunidade Virtual</span></a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="quick-links__item"
+                    ><i class="fas fa-search" aria-hidden="true"></i
+                    ><span>Pergamum</span></a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="quick-links__item"
+                    ><i class="fas fa-calendar-check" aria-hidden="true"></i
+                    ><span>Calendário Acadêmico</span></a
+                  >
+                </li>
+              </ul>
+            </nav>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer__container">
+        <p>
+          &copy; 2026 <strong>SIGAA</strong> — Instituto Federal Catarinense.
+          Sistema Integrado de Gestão de Atividades Acadêmicas.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Overlay do menu mobile -->
+    <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
